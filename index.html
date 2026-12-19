@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Personal Profile Card</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eef2ff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --text: #172033;
+      --muted: #667085;
+      --accent: #6d5dfc;
+      --accent-soft: #ebe9ff;
+      --border: rgba(23, 32, 51, 0.1);
+      --shadow: 0 24px 60px rgba(62, 51, 153, 0.18);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f1424;
+      --surface: rgba(25, 32, 53, 0.9);
+      --text: #f4f6ff;
+      --muted: #a8b0c5;
+      --accent: #9b8cff;
+      --accent-soft: #302b57;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 35%),
+        radial-gradient(circle at 85% 85%, color-mix(in srgb, #20c997 17%, transparent), transparent 30%),
+        var(--bg);
+      transition: color 220ms ease, background-color 220ms ease;
+    }
+
+    .card {
+      width: min(100%, 520px);
+      position: relative;
+      padding: clamp(28px, 7vw, 48px);
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text);
+      background: var(--accent-soft);
+      cursor: pointer;
+      font-size: 1.25rem;
+      transition: transform 180ms ease, background-color 220ms ease;
+    }
+
+    .theme-toggle:hover { transform: rotate(10deg) scale(1.06); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .avatar {
+      width: 112px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      margin: 8px auto 24px;
+      border: 5px solid var(--surface);
+      border-radius: 50%;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), #20c997);
+      box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 30%, transparent);
+      font-size: 2.15rem;
+      font-weight: 750;
+      letter-spacing: -0.08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+
+    .role {
+      margin: 10px 0 0;
+      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .bio {
+      max-width: 40ch;
+      margin: 20px auto 28px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .skills-title {
+      margin: 0 0 14px;
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills li {
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--accent-soft);
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    .copy-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 28px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 12px;
+      color: white;
+      background: var(--accent);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 28%, transparent);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .copy-email:hover { transform: translateY(-2px); }
+    .copy-email:active { transform: translateY(0); }
+    .copy-email:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 10;
+      padding: 11px 18px;
+      border-radius: 999px;
+      color: var(--bg);
+      background: var(--text);
+      box-shadow: var(--shadow);
+      font-weight: 700;
+      opacity: 0;
+      transform: translate(-50%, 20px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 420px) {
+      body { padding: 14px; }
+      .card { border-radius: 22px; }
+      .theme-toggle { top: 14px; right: 14px; }
+      .avatar { width: 96px; }
+      .skills { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+      <span aria-hidden="true">🌙</span>
+    </button>
+
+    <div class="avatar" aria-hidden="true">YC</div>
+    <h1>Yogesh Asaram Chandewar</h1>
+    <p class="role">Software Engineer (.NET Full-Stack Developer)</p>
+    <p class="bio">Building scalable web applications with .NET Core, Angular/React, and SQL Server.</p>
+
+    <section aria-labelledby="skills-heading">
+      <h2 class="skills-title" id="skills-heading">Technical skills</h2>
+      <ul class="skills">
+        <li>C# / ASP.NET Core</li>
+        <li>Angular / React</li>
+        <li>SQL Server</li>
+      </ul>
+    </section>
+
+    <button class="copy-email" type="button" data-email="chandewar.yogesh@gmail.com">
+      <span aria-hidden="true">✉</span>
+      Copy Email
+    </button>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true">Copied!</div>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector('.theme-toggle');
+    const icon = toggle.querySelector('span');
+    const copyButton = document.querySelector('.copy-email');
+    const toast = document.querySelector('.toast');
+    let toastTimer;
+
+    const savedTheme = localStorage.getItem('profile-theme');
+    const preferredTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      const isDark = theme === 'dark';
+      icon.textContent = isDark ? '☀️' : '🌙';
+      toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+    }
+
+    applyTheme(savedTheme || preferredTheme);
+
+    toggle.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      localStorage.setItem('profile-theme', nextTheme);
+    });
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.setAttribute('readonly', '');
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.select();
+      const copied = document.execCommand('copy');
+      textArea.remove();
+      if (!copied) throw new Error('Copy command failed');
+    }
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await copyText(copyButton.dataset.email);
+        toast.textContent = 'Copied!';
+      } catch {
+        toast.textContent = 'Unable to copy';
+      }
+
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    });
+  </script>
+</body>
+</html>
