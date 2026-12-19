@@ -144,11 +144,19 @@
       font-weight: 650;
     }
 
-    .copy-email {
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .copy-email,
+    .download-resume {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      margin-top: 28px;
       padding: 12px 18px;
       border: 0;
       border-radius: 12px;
@@ -161,9 +169,13 @@
       transition: transform 180ms ease, box-shadow 180ms ease;
     }
 
-    .copy-email:hover { transform: translateY(-2px); }
-    .copy-email:active { transform: translateY(0); }
-    .copy-email:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .download-resume { text-decoration: none; }
+    .copy-email:hover,
+    .download-resume:hover { transform: translateY(-2px); }
+    .copy-email:active,
+    .download-resume:active { transform: translateY(0); }
+    .copy-email:focus-visible,
+    .download-resume:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
     .toast {
       position: fixed;
@@ -220,10 +232,16 @@
       </ul>
     </section>
 
-    <button class="copy-email" type="button" data-email="chandewar.yogesh@gmail.com">
-      <span aria-hidden="true">✉</span>
-      Copy Email
-    </button>
+    <div class="actions">
+      <button class="copy-email" type="button" data-email="chandewar.yogesh@gmail.com">
+        <span aria-hidden="true">✉</span>
+        Copy Email
+      </button>
+      <a class="download-resume" href="yogesh-chandewar-resume.pdf" download="Yogesh-Chandewar-Resume.pdf">
+        <span aria-hidden="true">↓</span>
+        Download Resume
+      </a>
+    </div>
   </main>
 
   <div class="toast" role="status" aria-live="polite" aria-atomic="true">Copied!</div>
